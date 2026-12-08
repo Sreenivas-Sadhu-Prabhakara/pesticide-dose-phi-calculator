@@ -1,0 +1,48 @@
+/* Tool-specific layout on top of the shared Open MSME style.css. */
+.row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+@media (max-width:640px){ .row3, .row2 { grid-template-columns:1fr; } }
+.cols.calc > * { min-width:0; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:4px 0 10px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.sub3 { font-size:1.05rem; margin:22px 0 12px; }
+.lbl { display:block; font-size:.85rem; font-weight:600; color:var(--ink-2); margin-bottom:5px; }
+.tablewrap { overflow-x:auto; position:relative; } /* contains the absolutely-positioned .sr header */
+.btnrow.tight { margin-top:4px; }
+.btn:disabled { opacity:.5; cursor:not-allowed; }
+.btn.small { padding:5px 10px; font-size:.8rem; }
+.btn.danger { color:var(--bad); }
+select:disabled { opacity:.6; }
+
+input[type=date], input[type=time] {
+  width:100%; font:inherit; font-size:.95rem; padding:10px 13px; border-radius:9px;
+  border:1px solid var(--line-2); background:var(--surface); color:var(--ink);
+}
+input[type=date]:focus, input[type=time]:focus { outline:2px solid var(--tool); outline-offset:1px; border-color:var(--tool); }
+details.meta summary { cursor:pointer; font-weight:600; color:var(--ink-2); margin-bottom:10px; font-size:.9rem; }
+
+.errors { font-size:.85rem; color:var(--bad); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); border-radius:8px; padding:10px 14px; margin:0 0 14px; }
+.errors ul { margin:6px 0 0; padding-left:18px; }
+.verdict { font-weight:700; border-radius:8px; padding:10px 14px; margin:-4px 0 14px; font-size:.92rem; }
+.verdict.short { color:var(--bad); background:color-mix(in srgb,var(--bad) 8%,var(--surface)); border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line)); }
+.verdict.ok { color:var(--ok); background:color-mix(in srgb,var(--ok) 8%,var(--surface)); border:1px solid color-mix(in srgb,var(--ok) 30%,var(--line)); }
+.breakdown tr.head td { font-size:.75rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); padding-top:14px; }
+.breakdown td.num { white-space:nowrap; }
+.warnings { font-size:.85rem; color:var(--warn); padding-left:18px; margin:14px 0 0; }
+.warnings li { margin:4px 0; }
+
+.slipcard, .library { margin:0 0 22px; }
+#slip { white-space:pre-wrap; word-break:break-word; font-size:.82rem; margin:0; }
+#libtable th { font-size:.78rem; color:var(--ink-3); font-weight:600; }
+#libtable td { vertical-align:top; }
+.filebtn { position:relative; display:inline-block; }
+.filebtn input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; }
+.filebtn:focus-within { outline:2px solid var(--tool); outline-offset:1px; }
+.editor { border-top:1px solid var(--line); margin-top:18px; padding-top:4px; }
+
+/* Print: only the advisory slip. */
+@media print {
+  .hero, .wrap > .note, .cols.calc, .library, .prose { display:none !important; }
+  section.card.slipcard { border:none; padding:0; background:#fff; color:#000; }
+  .slipcard h2 { font-size:1rem; color:#000; }
+  #slip { background:none; border:none; font-size:10.5pt; padding:0; color:#000; }
+}

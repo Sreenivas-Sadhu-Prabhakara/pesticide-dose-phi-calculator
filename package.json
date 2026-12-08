@@ -1,0 +1,6 @@
+{
+  "name": "pesticide-dose-phi-calculator",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

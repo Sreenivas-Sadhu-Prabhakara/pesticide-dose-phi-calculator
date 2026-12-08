@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Pesticide dose &amp; PHI calculator · Open MSME</title>
+  <meta name="description" content="Pick crop, pest and registered product from your own label library and get the dose per tank and per acre, spray volume, tank count, safe-harvest date (PHI) and re-entry time, with a printable advisory slip. Free, runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Pesticide dose &amp; PHI calculator · Open MSME">
+  <meta property="og:description" content="Label dose per tank and per acre, spray volume, PHI to safe harvest and re-entry time — on one printable slip.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">dose &amp; PHI</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Agriculture · India &amp; Philippines</div>
+        <h1>Pesticide dose &amp; PHI calculator</h1>
+        <p class="lede">Pick crop, pest and registered product to get the label dose per tank and per acre, spray volume, the date it is safe to harvest (PHI) and the re-entry time — on a slip you can print or send to the farmer.</p>
+        <div class="who">
+          <span class="pill">Input dealers</span>
+          <span class="pill">Farmers</span>
+          <span class="pill reg">CIB&amp;RC label (IN)</span>
+          <span class="pill reg">FPA registration (PH)</span>
+          <span class="pill reg">Codex / MRL</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="note">The tool has <strong>no built-in label data</strong>. Every dose, spray volume, PHI and re-entry interval comes from the label you type into your library below — copy it from the approved label and leaflet on the pack. The one entry shipped with the page is a made-up example; replace it.</div>
+
+      <div class="cols calc">
+        <section class="card inputs" aria-labelledby="h-pick">
+          <h2 id="h-pick">1 · Label claim</h2>
+          <div class="row3">
+            <div class="field"><label for="crop">Crop</label><select id="crop"></select></div>
+            <div class="field"><label for="pest">Pest / disease / weed</label><select id="pest"></select></div>
+            <div class="field"><label for="product">Product</label><select id="product"></select></div>
+          </div>
+          <p class="fine" id="label-summary">—</p>
+          <div class="btnrow tight">
+            <button class="btn ghost" id="edit-current" type="button">Edit this label</button>
+            <button class="btn ghost" id="add-new" type="button">Add a label claim</button>
+          </div>
+
+          <h2 class="sub3" id="h-field">2 · This field and spray</h2>
+          <div class="row2">
+            <div class="field">
+              <label for="area">Field area</label>
+              <div class="inp"><input type="text" id="area" inputmode="decimal" autocomplete="off"></div>
+            </div>
+            <div class="field">
+              <span class="lbl" id="areaUnit-lbl">Area unit</span>
+              <div class="seg" role="group" aria-labelledby="areaUnit-lbl">
+                <button type="button" data-area="acre" aria-pressed="true">acre</button>
+                <button type="button" data-area="ha" aria-pressed="false">hectare</button>
+                <button type="button" data-area="m2" aria-pressed="false">m²</button>
+              </div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="tankL">Sprayer tank <span class="hint">water per load</span></label>
+              <div class="inp has-suf"><input type="text" id="tankL" inputmode="decimal" autocomplete="off"><span class="suf">L</span></div>
+            </div>
+            <div class="field">
+              <label for="appsDone">Sprays of this product already done <span class="hint">this season</span></label>
+              <div class="inp"><input type="text" id="appsDone" inputmode="numeric" autocomplete="off"></div>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="sprayDate">Spray date</label><input type="date" id="sprayDate"></div>
+            <div class="field"><label for="sprayTime">Spray time <span class="hint">for re-entry</span></label><input type="time" id="sprayTime"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="harvestDate">Planned harvest <span class="hint">optional</span></label><input type="date" id="harvestDate"></div>
+            <div class="field">
+              <label for="buyerPhiDays">Buyer / export PHI <span class="hint">optional, if longer</span></label>
+              <div class="inp has-suf"><input type="text" id="buyerPhiDays" inputmode="numeric" autocomplete="off"><span class="suf">days</span></div>
+            </div>
+          </div>
+          <details class="meta">
+            <summary>Names on the slip</summary>
+            <div class="row2">
+              <div class="field"><label for="dealer">Dealer / advisor</label><input type="text" id="dealer" autocomplete="off"></div>
+              <div class="field"><label for="farmer">Farmer</label><input type="text" id="farmer" autocomplete="off"></div>
+            </div>
+          </details>
+        </section>
+
+        <section class="card sticky" aria-labelledby="h-result">
+          <h2 id="h-result">Result</h2>
+          <div class="errors" id="errors" hidden></div>
+          <div class="result-primary">
+            <div class="k">Product per tank</div>
+            <div class="v" id="per-tank">—</div>
+            <div class="sub" id="per-tank-sub">—</div>
+          </div>
+          <div class="verdict" id="verdict" hidden></div>
+          <table class="breakdown">
+            <tbody>
+              <tr class="head"><td colspan="2">Dose</td></tr>
+              <tr><td>Per litre of water</td><td class="num" id="r-perL">—</td></tr>
+              <tr><td>Per acre</td><td class="num" id="r-acre">—</td></tr>
+              <tr><td>Per hectare</td><td class="num" id="r-ha">—</td></tr>
+              <tr><td>Active ingredient</td><td class="num" id="r-ai">—</td></tr>
+              <tr class="head"><td colspan="2">This field</td></tr>
+              <tr><td>Area</td><td class="num" id="r-area">—</td></tr>
+              <tr><td>Total product</td><td class="num" id="r-total">—</td></tr>
+              <tr><td>Total water</td><td class="num" id="r-water">—</td></tr>
+              <tr><td>Tank loads</td><td class="num" id="r-tanks">—</td></tr>
+              <tr class="head"><td colspan="2">Waiting periods</td></tr>
+              <tr><td>PHI used</td><td class="num" id="r-phi">—</td></tr>
+              <tr class="total"><td>Safe to harvest from</td><td class="num" id="r-safe">—</td></tr>
+              <tr><td>Re-entry not before</td><td class="num" id="r-rei">—</td></tr>
+            </tbody>
+          </table>
+          <ul class="warnings" id="warnings" hidden></ul>
+          <div class="btnrow">
+            <button class="btn primary" id="print" type="button">Print slip</button>
+            <button class="btn ghost" id="copy" type="button">Copy slip text</button>
+          </div>
+          <p class="fine" id="status" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <section class="card slipcard" aria-labelledby="h-slip">
+        <h2 id="h-slip">Advisory slip</h2>
+        <pre id="slip">—</pre>
+      </section>
+
+      <section class="card library" aria-labelledby="h-lib">
+        <h2 id="h-lib">Label library <span class="hint" id="lib-count"></span></h2>
+        <p class="fine">Saved only in this browser. Export a copy to back it up or share it with another counter; import merges a file into this library.</p>
+        <div class="tablewrap">
+          <table class="breakdown" id="libtable">
+            <thead><tr><th>Crop</th><th>Pest</th><th>Product</th><th class="num">Dose</th><th class="num">PHI</th><th class="num">REI</th><th><span class="sr">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" id="add-new-2" type="button">Add a label claim</button>
+          <button class="btn ghost" id="export" type="button">Export library (.json)</button>
+          <label class="btn ghost filebtn">Import library<input type="file" id="import" accept="application/json,.json"></label>
+        </div>
+
+        <form id="editor" class="editor" hidden novalidate>
+          <h3 class="sub3" id="editor-title">Label claim</h3>
+          <div class="errors" id="editor-errors" hidden></div>
+          <div class="row3">
+            <div class="field"><label for="e-crop">Crop</label><input type="text" id="e-crop" autocomplete="off"></div>
+            <div class="field"><label for="e-pest">Pest / disease / weed</label><input type="text" id="e-pest" autocomplete="off"></div>
+            <div class="field"><label for="e-product">Product (brand, a.i. and formulation)</label><input type="text" id="e-product" autocomplete="off"></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="e-country">Registered in</label>
+              <select id="e-country"><option value="IN">India (CIB&amp;RC)</option><option value="PH">Philippines (FPA)</option></select></div>
+            <div class="field"><label for="e-regNo">Registration no. <span class="hint">as on label</span></label><input type="text" id="e-regNo" autocomplete="off"></div>
+            <div class="field"><label for="e-unit">Product measured in</label>
+              <select id="e-unit"><option value="ml">ml (liquid)</option><option value="g">g (powder / granule)</option></select></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="e-basis">Label gives the dose as</label>
+              <select id="e-basis"><option value="area">amount per acre / hectare</option><option value="conc">amount per litre of water</option></select></div>
+            <div class="field"><label for="e-per">Label area unit</label>
+              <select id="e-per"><option value="acre">per acre</option><option value="ha">per hectare</option></select></div>
+            <div class="field"><label for="e-dose">Dose <span class="hint" id="e-dose-unit"></span></label><input type="text" id="e-dose" inputmode="decimal" autocomplete="off"></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="e-water">Spray volume <span class="hint" id="e-water-unit"></span></label><input type="text" id="e-water" inputmode="decimal" autocomplete="off"></div>
+            <div class="field"><label for="e-phiDays">PHI <span class="hint">days</span></label><input type="text" id="e-phiDays" inputmode="numeric" autocomplete="off"></div>
+            <div class="field"><label for="e-reiHours">Re-entry interval <span class="hint">hours, if stated</span></label><input type="text" id="e-reiHours" inputmode="decimal" autocomplete="off"></div>
+          </div>
+          <div class="row3">
+            <div class="field"><label for="e-maxApps">Max sprays per season <span class="hint">if stated</span></label><input type="text" id="e-maxApps" inputmode="numeric" autocomplete="off"></div>
+            <div class="field"><label for="e-ai">Active ingredient content <span class="hint">optional</span></label><input type="text" id="e-ai" inputmode="decimal" autocomplete="off"></div>
+            <div class="field"><label for="e-aiUnit">Content unit</label>
+              <select id="e-aiUnit"><option value="pct">% (w/w or w/v)</option><option value="gpl">g per L / g per kg</option></select></div>
+          </div>
+          <div class="field"><label for="e-notes">Label notes <span class="hint">timing, precautions — printed on the slip</span></label><input type="text" id="e-notes" autocomplete="off"></div>
+          <div class="btnrow">
+            <button class="btn primary" type="submit">Save label claim</button>
+            <button class="btn ghost" id="e-cancel" type="button">Cancel</button>
+            <button class="btn ghost danger" id="e-delete" type="button">Delete</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Labels state the dose one of two ways. <strong>Per area</strong>: an amount of the product (ml or g of formulation) per acre or hectare, sprayed in a stated volume of water. <strong>Per litre</strong>: an amount per litre of water, sprayed at a stated volume per acre or hectare. Either way the tool works out the strength of the spray (<code>product ÷ water</code>) and multiplies it by your tank size to give the amount to measure into each tank.</p>
+        <p>For your field it multiplies the per-hectare dose and water by the area to get the total product to buy and the total water, then divides the water by your tank size: so many full tanks, plus a part-filled last tank with its own smaller dose — so the last load is not mixed too strong.</p>
+        <p>The <strong>pre-harvest interval (PHI)</strong> is the minimum number of days between the last spray and harvest that the label sets so residues fall within the maximum residue limit (MRL). The safe-harvest date is the spray date plus the PHI. If a buyer or export programme asks for a longer interval, enter it and the longer one is used. The <strong>re-entry interval</strong> is how long people must stay out of the sprayed field; it is counted from the spray date and time.</p>
+
+        <h2>Worked example (made-up numbers)</h2>
+        <p>A label says 200 ml per acre in 200 L of water, PHI 7 days, re-entry 24 hours. The spray strength is 1 ml per litre, so a 16 L knapsack takes <strong>16 ml</strong>. A 2.5 acre field needs 500 ml of product in 500 L of water: 31 full tanks and a last tank of 4 L water with 4 ml. Sprayed on 10 Dec 2026 at 07:30, it is safe to harvest from <strong>17 Dec 2026</strong> and people may re-enter from 11 Dec 07:30. If the buyer wants 10 days, harvest moves to 20 Dec.</p>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; limits</summary>
+          <p>1 acre = 0.40468564224 ha (international acre); 1 ha = 10,000 m². Doses and volumes are physical quantities, worked out in ordinary floating point and rounded only for display.</p>
+          <p>Where the label gives a range (for example 500–1000 L water per hectare), save the value you actually spray — the strength per tank depends on it.</p>
+          <p>Dates are counted in whole calendar days from the spray date. If you spray the same product again, the PHI runs from the <em>last</em> spray: make a new slip for it.</p>
+          <p>Active-ingredient content in % is applied to the measured amount (w/v for liquids in ml, w/w for solids in g); g/L or g/kg is applied per 1000 ml or g.</p>
+        </details>
+
+        <div class="note">This is a calculator for numbers you copy from the approved label. It does not know which products are registered or approved for which crop, and it does not check residue limits. Always follow the label and leaflet on the pack; check current rules with your state agriculture department or the FPA.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/dose.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
